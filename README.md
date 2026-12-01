@@ -12,9 +12,9 @@
 <p align="center">
   <a href="https://pypi.org/project/promptmachine-eval/"><img src="https://img.shields.io/pypi/v/promptmachine-eval?color=blue&logo=pypi&logoColor=white" alt="PyPI"></a>
   <a href="https://pypi.org/project/promptmachine-eval/"><img src="https://img.shields.io/pypi/pyversions/promptmachine-eval?logo=python&logoColor=white" alt="Python"></a>
-  <a href="https://github.com/framersai/promptmachine-eval/actions"><img src="https://img.shields.io/github/actions/workflow/status/framersai/promptmachine-eval/ci.yml?branch=main&logo=github" alt="CI"></a>
-  <a href="https://codecov.io/gh/framersai/promptmachine-eval"><img src="https://img.shields.io/codecov/c/github/framersai/promptmachine-eval?logo=codecov&logoColor=white" alt="Coverage"></a>
-  <a href="https://github.com/framersai/promptmachine-eval/blob/main/LICENSE"><img src="https://img.shields.io/github/license/framersai/promptmachine-eval?color=green" alt="License"></a>
+  <a href="https://github.com/framerslab/promptmachine-eval/actions"><img src="https://img.shields.io/github/actions/workflow/status/framerslab/promptmachine-eval/ci.yml?branch=main&logo=github" alt="CI"></a>
+  <a href="https://codecov.io/gh/framerslab/promptmachine-eval"><img src="https://img.shields.io/codecov/c/github/framerslab/promptmachine-eval?logo=codecov&logoColor=white" alt="Coverage"></a>
+  <a href="https://github.com/framerslab/promptmachine-eval/blob/main/LICENSE"><img src="https://img.shields.io/github/license/framerslab/promptmachine-eval?color=green" alt="License"></a>
 </p>
 
 <p align="center">
@@ -225,7 +225,7 @@ prob = elo.win_probability(1200, 1000, sd_a=100, sd_b=200)
 
 - 📖 [Full Documentation](https://promptmachine.io/docs/eval)
 - 📚 [API Reference](https://promptmachine.io/docs/eval/api)
-- 💡 [Examples](https://github.com/framersai/promptmachine-eval/tree/main/examples)
+- 💡 [Examples](https://github.com/framerslab/promptmachine-eval/tree/main/examples)
 - 🎯 [Live Leaderboard](https://promptmachine.io/leaderboard)
 
 ## Contributing
@@ -234,7 +234,7 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ```bash
 # Clone the repo
-git clone https://github.com/framersai/promptmachine-eval.git
+git clone https://github.com/framerslab/promptmachine-eval.git
 cd promptmachine-eval
 
 # Install for development
@@ -258,7 +258,7 @@ MIT License — see [LICENSE](LICENSE) for details.
 <p align="center">
   <a href="https://promptmachine.io">🌐 PromptMachine</a> •
   <a href="https://frame.dev">🏢 Frame.dev</a> •
-  <a href="https://github.com/framersai/promptmachine-eval">🐙 GitHub</a> •
+  <a href="https://github.com/framerslab/promptmachine-eval">🐙 GitHub</a> •
   <a href="https://twitter.com/framedev">🐦 Twitter</a>
 </p>
 

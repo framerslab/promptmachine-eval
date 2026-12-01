@@ -15,7 +15,7 @@
 set -e
 
 # Configuration
-GITHUB_ORG="${GITHUB_ORG:-framersai}"
+GITHUB_ORG="${GITHUB_ORG:-framerslab}"
 REPO_NAME="promptmachine-eval"
 DESCRIPTION="LLM evaluation framework with ELO ratings, arena battles, and benchmark testing"
 HOMEPAGE="https://promptmachine.io/docs/eval"

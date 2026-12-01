@@ -20,15 +20,15 @@ This document provides guidelines for contributing to the project. By participat
 
 We welcome all contributions:
 
-- 🐛 **Bug Reports** — Found a bug? [Open an issue](https://github.com/framersai/promptmachine-eval/issues/new?template=bug_report.yml)
-- 💡 **Feature Requests** — Have an idea? [Open a feature request](https://github.com/framersai/promptmachine-eval/issues/new?template=feature_request.yml)
+- 🐛 **Bug Reports** — Found a bug? [Open an issue](https://github.com/framerslab/promptmachine-eval/issues/new?template=bug_report.yml)
+- 💡 **Feature Requests** — Have an idea? [Open a feature request](https://github.com/framerslab/promptmachine-eval/issues/new?template=feature_request.yml)
 - 📚 **Documentation** — Improve docs, add examples, fix typos
 - 🧪 **Tests** — Add test coverage for existing features
 - ✨ **Code** — Fix bugs, implement features, improve performance
 
 ### First-Time Contributors
 
-Look for issues labeled [`good first issue`](https://github.com/framersai/promptmachine-eval/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) — these are beginner-friendly.
+Look for issues labeled [`good first issue`](https://github.com/framerslab/promptmachine-eval/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) — these are beginner-friendly.
 
 ## Development Setup
 
@@ -253,7 +253,7 @@ Releases are handled by maintainers:
 
 ## Getting Help
 
-- 💬 [GitHub Discussions](https://github.com/framersai/promptmachine-eval/discussions)
+- 💬 [GitHub Discussions](https://github.com/framerslab/promptmachine-eval/discussions)
 - 📧 Email: [team@frame.dev](mailto:team@frame.dev)
 - 🐦 Twitter: [@framedev](https://twitter.com/framedev)
 
