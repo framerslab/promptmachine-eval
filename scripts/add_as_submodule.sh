@@ -11,7 +11,7 @@
 
 set -e
 
-GITHUB_ORG="${GITHUB_ORG:-framersai}"
+GITHUB_ORG="${GITHUB_ORG:-framerslab}"
 REPO_NAME="promptmachine-eval"
 SUBMODULE_PATH="packages/promptmachine-eval"
 

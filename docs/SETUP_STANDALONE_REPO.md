@@ -5,14 +5,14 @@ This guide explains how to set up `promptmachine-eval` as its own GitHub reposit
 ## Architecture Overview
 
 ```
-framersai/promptmachine (monorepo)
+framerslab/promptmachine (monorepo)
 ├── frontend/
 ├── backend/
 ├── docs/
 └── packages/
     └── promptmachine-eval/  ← git submodule pointing to ↓
 
-framersai/promptmachine-eval (standalone repo)
+framerslab/promptmachine-eval (standalone repo)
 ├── src/promptmachine_eval/
 ├── tests/
 ├── pyproject.toml
@@ -44,13 +44,13 @@ git commit -m "feat: initial release of promptmachine-eval
 - Comprehensive test suite"
 
 # Create GitHub repo (using gh CLI)
-gh repo create framersai/promptmachine-eval \
+gh repo create framerslab/promptmachine-eval \
   --public \
   --description "LLM evaluation framework with ELO ratings, arena battles, and benchmark testing" \
   --homepage "https://promptmachine.io/docs/eval"
 
 # Add remote and push
-git remote add origin https://github.com/framersai/promptmachine-eval.git
+git remote add origin https://github.com/framerslab/promptmachine-eval.git
 git branch -M master
 git push -u origin master
 ```
@@ -65,7 +65,7 @@ cd /path/to/promptmachine
 mv packages/promptmachine-eval /tmp/promptmachine-eval-backup
 
 # Add as submodule
-git submodule add https://github.com/framersai/promptmachine-eval.git packages/promptmachine-eval
+git submodule add https://github.com/framerslab/promptmachine-eval.git packages/promptmachine-eval
 
 # Commit the submodule addition
 git add .gitmodules packages/promptmachine-eval
@@ -76,7 +76,7 @@ git commit -m "chore: add promptmachine-eval as submodule"
 
 ```bash
 # Clone monorepo with submodules
-git clone --recurse-submodules https://github.com/framersai/promptmachine.git
+git clone --recurse-submodules https://github.com/framerslab/promptmachine.git
 
 # Or update submodules after clone
 git submodule update --init --recursive
@@ -96,15 +96,15 @@ Alternative approach using subtrees (no `.gitmodules` file):
 ```bash
 # Add subtree
 git subtree add --prefix=packages/promptmachine-eval \
-  https://github.com/framersai/promptmachine-eval.git master --squash
+  https://github.com/framerslab/promptmachine-eval.git master --squash
 
 # Pull updates
 git subtree pull --prefix=packages/promptmachine-eval \
-  https://github.com/framersai/promptmachine-eval.git master --squash
+  https://github.com/framerslab/promptmachine-eval.git master --squash
 
 # Push changes back to standalone repo
 git subtree push --prefix=packages/promptmachine-eval \
-  https://github.com/framersai/promptmachine-eval.git master
+  https://github.com/framerslab/promptmachine-eval.git master
 ```
 
 ## GitHub Repository Settings
@@ -141,7 +141,7 @@ git subtree push --prefix=packages/promptmachine-eval \
 1. Go to https://pypi.org/manage/account/publishing/
 2. Add new pending publisher:
    - PyPI Project Name: `promptmachine-eval`
-   - Owner: `framersai`
+   - Owner: `framerslab`
    - Repository: `promptmachine-eval`
    - Workflow: `publish.yml`
    - Environment: `pypi`
@@ -198,7 +198,7 @@ test-eval-package:
    # Make changes...
    git commit -m "feat: add new feature"
    git push origin feature/new-feature
-   # Open PR in framersai/promptmachine-eval
+   # Open PR in framerslab/promptmachine-eval
    ```
 
 2. **After merge to master**

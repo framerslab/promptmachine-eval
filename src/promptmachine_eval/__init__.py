@@ -17,7 +17,7 @@ Example:
 
 Links:
     - Documentation: https://promptmachine.io/docs/eval
-    - GitHub: https://github.com/framersai/promptmachine
+    - GitHub: https://github.com/framerslab/promptmachine
     - PyPI: https://pypi.org/project/promptmachine-eval/
 """
 
