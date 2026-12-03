@@ -36,13 +36,14 @@ class TestCostTracker:
         assert pricing["input"] > 0
         assert pricing["output"] > 0
     
-    def test_get_pricing_alias(self) -> None:
-        """Should resolve model aliases."""
+    def test_get_pricing_retired_model(self) -> None:
+        """Should price usage recorded under a retired model ID."""
         tracker = CostTracker()
-        pricing = tracker.get_pricing("claude-3-5-sonnet")
-        
-        assert "input" in pricing
-        assert pricing["input"] > 0
+        assert tracker.get_pricing("claude-3-5-sonnet") == {
+            "input": 0.003,
+            "output": 0.015,
+        }
+        assert "claude-3-5-sonnet" not in MODEL_PRICING
     
     def test_get_pricing_unknown_model(self) -> None:
         """Unknown models should get default pricing."""

@@ -62,15 +62,15 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 # Test a prompt across models
 pm-eval test "Explain quantum computing simply" \
-  --models gpt-4o-mini,claude-3-5-haiku
+  --models gpt-4o-mini,claude-haiku-5-5
 
 # Run a head-to-head battle
 pm-eval battle "Write a haiku about coding" \
-  -a gpt-4o -b claude-3-5-sonnet
+  -a gpt-4o -b claude-sonnet-5-5
 
 # Estimate costs before running
 pm-eval cost "Your long prompt..." \
-  --models gpt-4o,gpt-4o-mini,claude-3-5-sonnet
+  --models gpt-4o,gpt-4o-mini,claude-sonnet-5-5
 
 # List all supported models and pricing
 pm-eval models
@@ -102,7 +102,7 @@ runner = BattleRunner(
 result = asyncio.run(runner.battle(
     prompt="Write a function to reverse a linked list",
     model_a="gpt-4o",
-    model_b="claude-3-5-sonnet",
+    model_b="claude-sonnet-5-5",
     judge_model="gpt-4o-mini"
 ))
 
@@ -151,7 +151,7 @@ version: 1
 
 default_models:
   - gpt-4o-mini
-  - claude-3-5-haiku
+  - claude-haiku-5-5
 
 battle:
   judge_model: gpt-4o-mini
@@ -179,7 +179,7 @@ export OPENROUTER_API_KEY=sk-or-...
 | Provider | Models |
 |----------|--------|
 | **OpenAI** | gpt-6.2-astra, gpt-6.2-sol, gpt-6-luna, gpt-4o, gpt-4o-mini |
-| **Anthropic** | claude-3-5-sonnet, claude-3-5-haiku, claude-3-opus |
+| **Anthropic** | claude-sonnet-5-5, claude-haiku-5-5, claude-opus-5-5 |
 | **OpenRouter** | gemini-pro-1.5, llama-3.1-70b, mistral-large, deepseek-coder, qwen-max, + more |
 
 <details>
@@ -189,8 +189,9 @@ export OPENROUTER_API_KEY=sk-or-...
 |-------|-------------|---------------|
 | gpt-4o | $0.0025 | $0.01 |
 | gpt-4o-mini | $0.00015 | $0.0006 |
-| claude-3-5-sonnet | $0.003 | $0.015 |
-| claude-3-5-haiku | $0.001 | $0.005 |
+| claude-sonnet-5-5 | $0.002 | $0.010 |
+| claude-haiku-5-5 | $0.0001 | $0.0005 |
+| claude-opus-5-5 | $0.004 | $0.020 |
 | gemini-pro-1.5 | $0.00125 | $0.005 |
 | llama-3.1-70b | $0.00052 | $0.00075 |
 

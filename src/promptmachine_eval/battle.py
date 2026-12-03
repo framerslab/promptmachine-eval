@@ -135,7 +135,7 @@ class BattleRunner:
         >>> result = await runner.battle(
         ...     "Explain quantum computing",
         ...     model_a="gpt-4o",
-        ...     model_b="claude-3-5-sonnet"
+        ...     model_b="claude-sonnet-5-5"
         ... )
         >>> print(f"Winner: {result.winner}")
         >>> 
@@ -143,7 +143,7 @@ class BattleRunner:
         >>> result = await runner.battle(
         ...     "Write a poem",
         ...     model_a="gpt-4o-mini",
-        ...     model_b="claude-3-5-haiku",
+        ...     model_b="claude-haiku-5-5",
         ...     judge_model="gpt-4o",  # Use stronger model as judge
         ...     system_prompt="Be creative and poetic."
         ... )

@@ -73,7 +73,7 @@ def demo_matchmaking():
     # Create a roster of models
     models = [
         ModelInfo(id="gpt-4o", rating=1250, sd=80, battles_count=100, display_name="GPT-4o"),
-        ModelInfo(id="claude-3.5-sonnet", rating=1230, sd=90, battles_count=80, display_name="Claude 3.5 Sonnet"),
+        ModelInfo(id="claude-sonnet-5-5", rating=1230, sd=90, battles_count=80, display_name="Claude Sonnet 5.5"),
         ModelInfo(id="gemini-pro", rating=1150, sd=150, battles_count=30, display_name="Gemini Pro"),
         ModelInfo(id="llama-3.1-70b", rating=1100, sd=200, battles_count=15, display_name="Llama 3.1 70B"),
         ModelInfo(id="mistral-large", rating=1050, sd=300, battles_count=5, display_name="Mistral Large"),
@@ -112,7 +112,7 @@ def demo_cost_tracking():
     prompt = "Explain the theory of relativity in simple terms for a high school student."
 
     print("\n💰 Cost Estimates for Different Models:")
-    models = ["gpt-4o", "gpt-4o-mini", "claude-3-5-sonnet", "claude-3-5-haiku"]
+    models = ["gpt-4o", "gpt-4o-mini", "claude-sonnet-5-5", "claude-haiku-5-5"]
 
     for model in models:
         estimate = tracker.estimate(prompt, model, expected_output_tokens=500)
