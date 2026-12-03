@@ -116,7 +116,7 @@ class PromptTester:
         >>> # Test multiple models in parallel
         >>> results = await tester.test(
         ...     "Write a limerick about Python",
-        ...     models=["gpt-4o", "gpt-4o-mini", "claude-3-5-haiku"]
+        ...     models=["gpt-4o", "gpt-4o-mini", "claude-haiku-5-5"]
         ... )
         >>> 
         >>> # Compare results
@@ -242,13 +242,16 @@ class PromptTester:
         if system_prompt:
             kwargs["system"] = system_prompt
         
-        # Anthropic doesn't support temperature=0
-        if temperature > 0:
+        if model in {"claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"}:
+            kwargs["extra_body"] = {"output_config": {"effort": "low"}}
+        elif temperature > 0:
             kwargs["temperature"] = temperature
         
         response = await client.messages.create(**kwargs)
         
-        content = response.content[0].text if response.content else ""
+        if response.stop_reason == "refusal":
+            raise RuntimeError("Anthropic refused the request")
+        content = "".join(block.text for block in response.content if block.type == "text")
         input_tokens = response.usage.input_tokens
         output_tokens = response.usage.output_tokens
         
@@ -345,7 +348,7 @@ class PromptTester:
         Example:
             >>> results = await tester.test(
             ...     "Write a function to reverse a string",
-            ...     models=["gpt-4o", "gpt-4o-mini", "claude-3-5-haiku"],
+            ...     models=["gpt-4o", "gpt-4o-mini", "claude-haiku-5-5"],
             ...     system_prompt="You are a Python expert."
             ... )
             >>> for r in results:

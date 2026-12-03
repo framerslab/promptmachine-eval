@@ -8,8 +8,8 @@ Provides command-line tools for:
 - Managing configurations
 
 Example:
-    $ pm-eval test "What is 2+2?" --models gpt-4o-mini,claude-3-5-haiku
-    $ pm-eval battle "Write a poem" -a gpt-4o -b claude-3-5-sonnet
+    $ pm-eval test "What is 2+2?" --models gpt-4o-mini,claude-haiku-5-5
+    $ pm-eval battle "Write a poem" -a gpt-4o -b claude-sonnet-5-5
     $ pm-eval cost "Your prompt here" --models gpt-4o,gpt-4o-mini
 """
 
@@ -76,7 +76,7 @@ def test_prompt(
     Test a prompt across multiple LLM models.
     
     Example:
-        pm-eval test "Explain recursion" --models gpt-4o,gpt-4o-mini,claude-3-5-haiku
+        pm-eval test "Explain recursion" --models gpt-4o,gpt-4o-mini,claude-haiku-5-5
     """
     from promptmachine_eval.runner import PromptTester
     
@@ -199,7 +199,7 @@ def run_battle(
     Run a head-to-head battle between two models.
     
     Example:
-        pm-eval battle "Write a haiku" -a gpt-4o -b claude-3-5-sonnet
+        pm-eval battle "Write a haiku" -a gpt-4o -b claude-sonnet-5-5
     """
     from promptmachine_eval.battle import BattleRunner
     
@@ -268,7 +268,7 @@ def run_battle(
 def estimate_cost(
     prompt: str = typer.Argument(..., help="Prompt to estimate cost for"),
     models: str = typer.Option(
-        "gpt-4o,gpt-4o-mini,claude-3-5-sonnet,claude-3-5-haiku",
+        "gpt-4o,gpt-4o-mini,claude-sonnet-5-5,claude-haiku-5-5",
         "--models", "-m",
         help="Comma-separated list of models",
     ),
@@ -390,7 +390,7 @@ version: 1
 # Default models for testing
 default_models:
   - gpt-4o-mini
-  - claude-3-5-haiku
+  - claude-haiku-5-5
 
 # Battle settings
 battle:

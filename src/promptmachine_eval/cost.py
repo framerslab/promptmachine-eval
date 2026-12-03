@@ -26,13 +26,10 @@ MODEL_PRICING: dict[str, dict[str, float]] = {
     "gpt-6-luna": {"input": 0.0001, "output": 0.0005},
     
     # Anthropic
-    "claude-3-5-sonnet-latest": {"input": 0.003, "output": 0.015},
-    "claude-3-5-sonnet-20241022": {"input": 0.003, "output": 0.015},
-    "claude-3-5-haiku-latest": {"input": 0.001, "output": 0.005},
-    "claude-3-opus-latest": {"input": 0.015, "output": 0.075},
-    "claude-3-sonnet-20240229": {"input": 0.003, "output": 0.015},
-    "claude-3-haiku-20240307": {"input": 0.00025, "output": 0.00125},
-    
+    "claude-haiku-5-5": {"input": 0.0001, "output": 0.0005},
+    "claude-sonnet-5-5": {"input": 0.002, "output": 0.010},
+    "claude-opus-5-5": {"input": 0.004, "output": 0.020},
+
     # Google (via OpenRouter)
     "google/gemini-pro-1.5": {"input": 0.00125, "output": 0.005},
     "google/gemini-flash-1.5": {"input": 0.000075, "output": 0.0003},
@@ -55,11 +52,21 @@ MODEL_PRICING: dict[str, dict[str, float]] = {
     "qwen/qwen-2.5-72b-instruct": {"input": 0.00035, "output": 0.0004},
 }
 
+# Prices for usage recorded before these models retired.
+_HISTORICAL_PRICING: dict[str, dict[str, float]] = {
+    "claude-3-5-sonnet-latest": {"input": 0.003, "output": 0.015},
+    "claude-3-5-sonnet-20241022": {"input": 0.003, "output": 0.015},
+    "claude-3-5-haiku-latest": {"input": 0.001, "output": 0.005},
+    "claude-3-opus-latest": {"input": 0.015, "output": 0.075},
+    "claude-3-sonnet-20240229": {"input": 0.003, "output": 0.015},
+    "claude-3-haiku-20240307": {"input": 0.00025, "output": 0.00125},
+    "claude-3-5-sonnet": {"input": 0.003, "output": 0.015},
+    "claude-3-5-haiku": {"input": 0.001, "output": 0.005},
+    "claude-3-opus": {"input": 0.015, "output": 0.075},
+}
+
 # Aliases for common model names
 MODEL_ALIASES: dict[str, str] = {
-    "claude-3-5-sonnet": "claude-3-5-sonnet-latest",
-    "claude-3-5-haiku": "claude-3-5-haiku-latest",
-    "claude-3-opus": "claude-3-opus-latest",
     "gemini-pro": "google/gemini-pro-1.5",
     "gemini-flash": "google/gemini-flash-1.5",
     "llama-3.1-70b": "meta-llama/llama-3.1-70b-instruct",
@@ -165,6 +172,9 @@ class CostTracker:
         if resolved in MODEL_PRICING:
             return MODEL_PRICING[resolved]
         
+        if resolved in _HISTORICAL_PRICING:
+            return _HISTORICAL_PRICING[resolved]
+
         # Default pricing if unknown
         return {"input": 0.001, "output": 0.002}
     
