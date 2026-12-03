@@ -170,7 +170,7 @@ class TestModelPricing:
         """Should include pricing for major models."""
         assert "gpt-4o" in MODEL_PRICING
         assert "gpt-4o-mini" in MODEL_PRICING
-        assert "claude-3-5-sonnet-latest" in MODEL_PRICING
+        assert "claude-sonnet-5-5" in MODEL_PRICING
     
     def test_pricing_values_reasonable(self) -> None:
         """Pricing should be positive and reasonable."""
